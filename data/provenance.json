@@ -1,0 +1,54 @@
+{
+  "dataset_name": "UAV Attack Dataset (user-supplied archive)",
+  "source_archive": "UAVAttackData.zip",
+  "recordings": [
+    {
+      "scenario": "Benign Flight",
+      "source_files": {
+        "global_estimate": "UAVAttackData/Live GPS Spoofing and Jamming/Benign Flight/ace-benign-log_0_2033-8-19-16-27-30_vehicle_global_position_0.csv",
+        "gnss": "UAVAttackData/Live GPS Spoofing and Jamming/Benign Flight/ace-benign-log_0_2033-8-19-16-27-30_vehicle_gps_position_0.csv",
+        "local_velocity": "UAVAttackData/Live GPS Spoofing and Jamming/Benign Flight/ace-benign-log_0_2033-8-19-16-27-30_vehicle_local_position_0.csv"
+      },
+      "samples": 248,
+      "duration_s": 246.01,
+      "median_gps_estimator_disagreement_m": 0.168,
+      "max_gps_estimator_disagreement_m": 1.096,
+      "gps_fix_types": [
+        3
+      ]
+    },
+    {
+      "scenario": "GPS Jamming",
+      "source_files": {
+        "global_estimate": "UAVAttackData/Live GPS Spoofing and Jamming/GPS Jamming/ace-jamming-log_1_2033-8-19-16-46-46_vehicle_global_position_0.csv",
+        "gnss": "UAVAttackData/Live GPS Spoofing and Jamming/GPS Jamming/ace-jamming-log_1_2033-8-19-16-46-46_vehicle_gps_position_0.csv",
+        "local_velocity": "UAVAttackData/Live GPS Spoofing and Jamming/GPS Jamming/ace-jamming-log_1_2033-8-19-16-46-46_vehicle_local_position_0.csv"
+      },
+      "samples": 224,
+      "duration_s": 222.01,
+      "median_gps_estimator_disagreement_m": 0.143,
+      "max_gps_estimator_disagreement_m": 2.203,
+      "gps_fix_types": [
+        0,
+        3
+      ]
+    },
+    {
+      "scenario": "GPS Spoofing",
+      "source_files": {
+        "global_estimate": "UAVAttackData/Live GPS Spoofing and Jamming/GPS Spoofing/ace-spoofing-hackrf-log_5_2033-8-19-17-14-18_vehicle_global_position_0.csv",
+        "gnss": "UAVAttackData/Live GPS Spoofing and Jamming/GPS Spoofing/ace-spoofing-hackrf-log_5_2033-8-19-17-14-18_vehicle_gps_position_0.csv",
+        "local_velocity": "UAVAttackData/Live GPS Spoofing and Jamming/GPS Spoofing/ace-spoofing-hackrf-log_5_2033-8-19-17-14-18_vehicle_local_position_0.csv"
+      },
+      "samples": 138,
+      "duration_s": 136.0,
+      "median_gps_estimator_disagreement_m": 0.182,
+      "max_gps_estimator_disagreement_m": 7.728,
+      "gps_fix_types": [
+        3
+      ]
+    }
+  ],
+  "processing": "GPS-timestamp rows; nearest estimator/local velocity +/-0.5 s; GPS coordinates scaled from 1e-7 degrees; relative meters via local tangent-plane approximation; no artificial trajectory generation",
+  "interpretation": "ref_x_m and ref_y_m represent raw GNSS positions. x_m and y_m represent fused global position estimator. Difference is not independent ground truth; attack labels are directory-level experimental conditions."
+}
